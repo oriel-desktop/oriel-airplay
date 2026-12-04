@@ -1,0 +1,42 @@
+[package]
+name = "oriel-airplay"
+version = "0.1.0"
+edition = "2024"
+description = "Casting for the oriel desktop: mirrors a screen to AirPlay receivers"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+# The command line.
+clap = { version = "4", features = ["derive", "env"] }
+# Control runs on one thread; capturing and encoding on threads of their own.
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "signal", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Finding receivers.
+mdns-sd = "0.19"
+# What AirPlay's requests carry, its pairing and what it encrypts.
+plist = "1"
+aes = "0.8"
+cbc = "0.1"
+ctr = "0.9"
+sha2 = "0.10"
+md-5 = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+rand = "0.8"
+# The picture: where it comes from, and H.264.
+# oriel's own wire format and the client side of its protocols, from the
+# checkout beside this one (MIT, which goes into this as it is).
+wire = { path = "../oriel/crates/wire" }
+protocols = { path = "../oriel/crates/protocols", default-features = false }
+rustix = { version = "1", features = ["event", "fs", "mm", "system"] }
+ffmpeg-next = "9"
+# Memory on the GPU, for the compositor to draw straight into.
+gbm = { version = "0.18", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[build-dependencies]
+# Builds FairPlay's part, which stays the C it was written in.
+cc = "1"

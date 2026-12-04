@@ -1,0 +1,15 @@
+# Casting for the desktop. It only has to be there while a session is, for
+# the interface to talk to. Until a cast starts it opens nothing but its
+# own socket; looking for receivers is asked for by the interface.
+
+[Unit]
+Description=Casting for the oriel desktop
+PartOf=oriel-session.target
+After=oriel-session.target
+
+[Service]
+ExecStart=@bindir@/oriel-airplay
+Restart=on-failure
+
+[Install]
+WantedBy=oriel-session.target
